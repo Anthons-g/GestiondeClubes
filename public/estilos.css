@@ -1,0 +1,465 @@
+/* Tipografía */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f0f4f8;
+  color: #222;
+}
+
+header {
+  background-color: #2a4365;
+  color: white;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.8rem;
+}
+
+#saludoUsuario {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-right: 20px;
+  white-space: nowrap;
+  color: #f7fafc;
+}
+
+#controlesSesion button {
+  margin-left: 10px;
+}
+
+/* Botones */
+.btn {
+  cursor: pointer;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: none;
+  background: #3182ce;
+  color: white;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+  box-shadow: 0 4px 6px rgb(66 153 225 / 0.5);
+}
+
+.btn:hover {
+  background-color: #2b6cb0;
+  transform: scale(1.05);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: #718096;
+  box-shadow: 0 4px 6px rgb(107 114 128 / 0.5);
+}
+
+.btn-secondary:hover {
+  background: #4a5568;
+}
+
+/* Layout principal */
+main {
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Grid de clubes */
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 25px;
+}
+
+.cardClub {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+  padding: 30px 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #2c5282;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.cardClub:hover {
+  box-shadow: 0 14px 28px rgb(66 153 225 / 0.25);
+  transform: translateY(-8px);
+}
+
+/* Modal */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(45, 55, 72, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.modalContenido {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 20px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 15px 40px rgb(0 0 0 / 0.2);
+  position: relative;
+  transform: translateY(-20px);
+  transition: transform 0.4s ease;
+}
+
+.modalOculto {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.modal:not(.modalOculto) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal:not(.modalOculto) .modalContenido {
+  transform: translateY(0);
+}
+
+/* Modal grande para detalle club */
+.modalContenido.grande {
+  max-width: 900px;
+  padding: 40px 50px;
+}
+
+/* Botón cerrar modal */
+.btnCerrar {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: transparent;
+  font-size: 1.8rem;
+  color: #718096;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.btnCerrar:hover {
+  color: #2b6cb0;
+}
+
+/* Descripción club */
+.descripcion {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  color: #4a5568;
+}
+
+/* Grid subclubes */
+.gridContainerSub {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.cardSubclub {
+  background: #ebf8ff;
+  border-radius: 12px;
+  padding: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  color: #2c5282;
+  transition: background-color 0.3s ease, transform 0.25s ease;
+  user-select: none;
+  box-shadow: 0 6px 15px rgb(49 130 206 / 0.2);
+}
+
+.cardSubclub:hover {
+  background-color: #bee3f8;
+  transform: translateY(-6px);
+}
+
+/* Área inscripción */
+.inscripcionArea {
+  margin-bottom: 30px;
+}
+
+.inscripcionArea button {
+  width: 100%;
+  max-width: 250px;
+  font-size: 1.1rem;
+}
+
+/* Actividades */
+#actividadesLista {
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #edf2f7;
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px rgb(0 0 0 / 0.05);
+  margin-bottom: 20px;
+}
+
+.actividadCard {
+  background: white;
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.1);
+  position: relative;
+  font-size: 0.95rem;
+  color: #2d3748;
+}
+
+.actividadCard button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #e53e3e;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.actividadCard button:hover {
+  opacity: 1;
+}
+
+/* Formulario agregar actividad */
+.formActividad {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.formActividad textarea {
+  resize: vertical;
+  min-height: 90px;
+  font-size: 1rem;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.formActividad input[type="date"] {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e0;
+}
+
+/* Botón grupo en formulario */
+.btn-group {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+
+/* Tabla admin */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #cbd5e0;
+  padding: 10px 15px;
+  text-align: center;
+}
+
+th {
+  background-color: #2a4365;
+  color: white;
+  font-weight: 600;
+}
+
+td button {
+  background-color: #e53e3e;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+td button:hover {
+  background-color: #9b2c2c;
+}
+.modalAgregarClub {
+  width: 100%;
+  max-width: 500px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 30px 40px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  max-height: 90vh;
+  overflow-y: auto;
+  font-family: 'Poppins', sans-serif;
+  border: 2px dashed #cbd5e0;
+}
+
+.modalAgregarClub input,
+.modalAgregarClub textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  border: 1px solid #cbd5e0;
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  background-color: #f9fafb;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.subclubList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.subclubChip {
+  background-color: #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+}
+
+.subclubChip button {
+  margin-left: 8px;
+  background: none;
+  border: none;
+  color: #c53030;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.agregarSubclubRow {
+  display: flex;
+  gap: 8px;
+}
+.cardClub {
+  position: relative;
+}
+
+.btnEliminarClub {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: none;
+  border: none;
+  color: #e53e3e;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.cardClub, .cardSubclub {
+  position: relative;
+  transition: box-shadow 0.3s;
+}
+
+.cardClub:hover, .cardSubclub:hover {
+  box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.6);
+}
+
+.btnEliminarOverlay {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: #e53e3e;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  display: none;
+  cursor: pointer;
+}
+
+.cardClub:hover .btnEliminarOverlay,
+.cardSubclub:hover .btnEliminarOverlay {
+  display: block;
+}
+
+.btnEliminarOverlay:hover {
+  background-color: #c53030;
+}
+.agregarSubclubCard {
+  background: white;
+  border: 2px dashed #4a5568;
+  color: #4a5568;
+  font-size: 2rem;
+  font-weight: bold;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.3s;
+  user-select: none;
+}
+
+.agregarSubclubCard:hover {
+  background-color: #f7fafc;
+}
+.cardAgregarClub {
+  background: #f7fafc;
+  border: 2px dashed #4a5568;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  padding: 30px 25px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #4a5568;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cardAgregarClub:hover {
+  background-color: #edf2f7;
+  transform: translateY(-6px);
+  box-shadow: 0 8px 16px rgba(74, 85, 104, 0.25);
+  border-color: #2d3748;
+}

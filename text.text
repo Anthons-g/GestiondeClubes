@@ -1,0 +1,325 @@
+// Simulación del usuario actual (cambia a 'admin' o 'usuario' para probar)
+const userConfig = { userType: 'usuario' }; // O 'admin'
+
+// Datos de subclubes por club
+const subclubes = {
+  deporte: ["Fútbol", "Voleibol", "Básquetbol", "Defensa Personal", "Balonmano", "Natación"],
+  comunicacion: ["Comunicación"],
+  turismo: ["Excursionismo", "Plogging", "Carrera de orientación", "Ciclismo"],
+  ambiente: ["Ambiente"],
+  cultural: ["Idiomas", "Teatro", "Pintura y dibujo", "Música"],
+  primerosAuxiliosRescate: ["Auxilio y rescate"],
+  protocolo: ["Protocolo"],
+  tecnología: ["Robótica", "Domótica"],
+  voluntariado: ["Voluntariado/Emprendimiento e innovación"]
+};
+
+const infoSubclubData = {
+  "Fútbol": "Entrenamiento los lunes y miércoles.",
+  "Voleibol": "Prácticas martes y jueves.",
+  "Básquetbol": "Encuentros deportivos los viernes.",
+  "Excursionismo": "Salidas al campo cada mes.",
+  "Carrera de orientación": "Actividades en campo abierto.",
+  "Idiomas": "Clases de inglés y francés.",
+  "Teatro": "Obras escolares.",
+  "Robótica": "Proyectos con Arduino.",
+  "Voluntariado/Emprendimiento e innovación": "Actividades sociales."
+};
+
+// Elementos del DOM
+const panelClubes = document.getElementById('panelClubes');
+const panelSubclubes = document.getElementById('panelSubclubes');
+const contenedorSubclubes = document.getElementById('contenedorSubclubes');
+const infoSubclub = document.getElementById('infoSubclub');
+const btnVolver = document.getElementById('btnVolver');
+
+const actividadHoy = document.getElementById('actividadHoy');
+const guardarBtn = document.getElementById('guardarBtn');
+const actividadGuardada = document.getElementById('actividadGuardada');
+const btnGroup = document.getElementById('btnGroup');
+const verActividadesBtn = document.getElementById('verActividadesBtn');
+const agregarActividadBtn = document.getElementById('agregarActividadBtn');
+const fotoInput = document.getElementById('fotoInput');
+const fechaInput = document.getElementById('fechaInput');
+const galeriaFotos = document.getElementById('galeriaFotos');
+
+let fotosParaGuardar = [];
+let clubSeleccionado = null;
+let subclubSeleccionado = null;
+
+// Mostrar tarjetas de clubes
+function mostrarClubes() {
+  panelClubes.innerHTML = '';
+  panelClubes.style.display = 'flex';
+  panelSubclubes.style.display = 'none';
+  btnGroup.style.display = 'none';
+  infoSubclub.textContent = '';
+  resetActivityInputs();
+  actividadGuardada.style.display = 'none';
+
+  for (const club in subclubes) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    // Capitalizar primera letra y separar camelCase con espacios
+    card.textContent = club.charAt(0).toUpperCase() + club.slice(1).replace(/([A-Z])/g, ' $1');
+    card.addEventListener('click', () => {
+      clubSeleccionado = club;
+      mostrarSubclubes(club);
+    });
+    panelClubes.appendChild(card);
+  }
+}
+
+// Mostrar tarjetas de subclubes con cuadro "+" para agregar solo para admins
+function mostrarSubclubes(club) {
+  panelClubes.style.display = 'none';
+  panelSubclubes.style.display = 'block';
+  contenedorSubclubes.innerHTML = '';
+  infoSubclub.textContent = '';
+  btnGroup.style.display = 'none';
+  resetActivityInputs();
+  actividadGuardada.style.display = 'none';
+
+  // Renderizar cada subclub como cuadro
+  subclubes[club].forEach(sub => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.textContent = sub;
+
+    card.addEventListener('click', () => {
+      seleccionarSubclub(sub);
+    });
+
+    contenedorSubclubes.appendChild(card);
+  });
+
+  // Solo mostrar el cuadro "+" si el usuario es admin
+  if (userConfig && userConfig.userType === 'admin') {
+    // Cuadro para agregar nuevo subclub
+    const agregarCard = document.createElement('div');
+    agregarCard.className = 'card agregar-subclub';
+    agregarCard.textContent = '+';
+    agregarCard.title = 'Agregar nuevo subclub';  // Tooltip
+
+    contenedorSubclubes.appendChild(agregarCard);
+
+    // Input para nuevo subclub (oculto inicialmente)
+    const nuevoSubInput = document.createElement('input');
+    nuevoSubInput.type = 'text';
+    nuevoSubInput.placeholder = 'Nombre del nuevo subclub';
+    nuevoSubInput.style.display = 'none';
+    nuevoSubInput.style.marginTop = '10px';
+    nuevoSubInput.style.minWidth = '150px';
+    contenedorSubclubes.appendChild(nuevoSubInput);
+
+    // Mostrar input al clickear el "+"
+    agregarCard.addEventListener('click', () => {
+      agregarCard.style.display = 'none';
+      nuevoSubInput.style.display = 'block';
+      nuevoSubInput.focus();
+    });
+
+    // Manejar Enter y Escape en el input para agregar o cancelar
+    nuevoSubInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const nuevoNombre = nuevoSubInput.value.trim();
+        if (!nuevoNombre) {
+          alert('Por favor escribe un nombre válido para el subclub');
+          return;
+        }
+
+        // Evitar duplicados
+        if (subclubes[club].includes(nuevoNombre)) {
+          alert('Ese subclub ya existe.');
+          return;
+        }
+
+        // Agregar al array
+        subclubes[club].push(nuevoNombre);
+
+        // Crear nuevo cuadro y agregarlo antes del input y del agregarCard
+        const cardNuevo = document.createElement('div');
+        cardNuevo.className = 'card';
+        cardNuevo.textContent = nuevoNombre;
+        cardNuevo.addEventListener('click', () => seleccionarSubclub(nuevoNombre));
+
+        contenedorSubclubes.insertBefore(cardNuevo, nuevoSubInput);
+
+        // Limpiar y ocultar input, mostrar "+"
+        nuevoSubInput.value = '';
+        nuevoSubInput.style.display = 'none';
+        agregarCard.style.display = 'flex';
+      } else if (e.key === 'Escape') {
+        // Cancelar con Escape
+        nuevoSubInput.value = '';
+        nuevoSubInput.style.display = 'none';
+        agregarCard.style.display = 'flex';
+      }
+    });
+
+    // Cancelar input si se hace click fuera
+    document.addEventListener('click', (event) => {
+      if (
+        nuevoSubInput.style.display === 'block' &&
+        !nuevoSubInput.contains(event.target) &&
+        event.target !== agregarCard
+      ) {
+        nuevoSubInput.value = '';
+        nuevoSubInput.style.display = 'none';
+        agregarCard.style.display = 'flex';
+      }
+    });
+  }
+}
+
+// Al seleccionar subclub
+function seleccionarSubclub(subclub) {
+  subclubSeleccionado = subclub;
+  infoSubclub.textContent = infoSubclubData[subclub] || '';
+  btnGroup.style.display = 'flex';
+  resetActivityInputs();
+  actividadGuardada.style.display = 'none';
+}
+
+// Botón volver
+btnVolver.addEventListener('click', () => {
+  mostrarClubes();
+  clubSeleccionado = null;
+  subclubSeleccionado = null;
+});
+
+// Ver actividades
+verActividadesBtn.addEventListener('click', () => {
+  if (!subclubSeleccionado) return;
+  cargarActividades(subclubSeleccionado);
+});
+
+// Agregar actividad
+agregarActividadBtn.addEventListener('click', () => {
+  actividadHoy.style.display = 'block';
+  guardarBtn.style.display = 'block';
+  fotoInput.style.display = 'block';
+  fechaInput.style.display = 'block';
+  actividadGuardada.style.display = 'none';
+  galeriaFotos.innerHTML = '';
+  fotosParaGuardar = [];
+  fechaInput.value = '';
+});
+
+// Cargar fotos
+fotoInput.addEventListener('change', () => {
+  fotosParaGuardar = Array.from(fotoInput.files);
+  actualizarGaleria();
+  fotoInput.value = '';
+});
+
+// Guardar actividad
+guardarBtn.addEventListener('click', () => {
+  if (!subclubSeleccionado) return;
+
+  const texto = actividadHoy.value.trim();
+  const fecha = fechaInput.value;
+
+  if (!texto || !fecha) {
+    alert('Completa los campos de actividad y fecha.');
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('titulo', subclubSeleccionado);
+  formData.append('descripcion', texto);
+  formData.append('fecha', fecha);
+  fotosParaGuardar.forEach(file => formData.append('fotos', file));
+
+  fetch('http://localhost:3000/api/actividades', {
+    method: 'POST',
+    body: formData
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        alert('Actividad guardada correctamente');
+        cargarActividades(subclubSeleccionado);
+        resetActivityInputs();
+        fotosParaGuardar = [];
+        actualizarGaleria();
+      } else {
+        alert('Error al guardar la actividad');
+      }
+    })
+    .catch(err => {
+      console.error('Error al guardar actividad:', err);
+      alert('Error al guardar actividad');
+    });
+});
+
+// Utilidades
+function formatearFecha(fechaISO) {
+  const fecha = new Date(fechaISO);
+  return `${fecha.getDate().toString().padStart(2, '0')}/${(fecha.getMonth()+1).toString().padStart(2, '0')}/${fecha.getFullYear()}`;
+}
+
+function cargarActividades(subclubTitulo) {
+  fetch(`http://localhost:3000/api/actividades?subclub=${encodeURIComponent(subclubTitulo)}`)
+    .then(res => res.json())
+    .then(data => {
+      actividadGuardada.style.display = 'block';
+      if (!Array.isArray(data) || data.length === 0) {
+        actividadGuardada.innerHTML = 'No hay actividades guardadas para este subclub.';
+        return;
+      }
+
+      actividadGuardada.innerHTML = data.map(act => `
+        <div class="actividad-card">
+          <div class="actividad-header">
+            <strong>${act.titulo}</strong>
+            <p>${act.descripcion}</p>
+            <small><em>Fecha: ${formatearFecha(act.fecha)}</em></small>
+          </div>
+          <div class="fotos-actividad">
+            ${act.fotos?.map(url => `<img src="/uploads/${url}" alt="Foto actividad"/>`).join('') || ''}
+          </div>
+        </div>
+      `).join('');
+    })
+    .catch(err => {
+      console.error('Error al cargar actividades:', err);
+      actividadGuardada.innerHTML = 'Error al cargar actividades.';
+    });
+}
+
+function actualizarGaleria() {
+  galeriaFotos.innerHTML = '';
+  fotosParaGuardar.forEach((file, idx) => {
+    const cont = document.createElement('div');
+    cont.className = 'foto-container';
+
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(file);
+
+    const btnEliminar = document.createElement('button');
+    btnEliminar.className = 'btn-eliminar-foto';
+    btnEliminar.textContent = '×';
+    btnEliminar.title = 'Eliminar foto';
+    btnEliminar.addEventListener('click', () => {
+      fotosParaGuardar.splice(idx, 1);
+      actualizarGaleria();
+    });
+
+    cont.appendChild(img);
+    cont.appendChild(btnEliminar);
+    galeriaFotos.appendChild(cont);
+  });
+}
+
+function resetActivityInputs() {
+  actividadHoy.value = '';
+  actividadHoy.style.display = 'none';
+  guardarBtn.style.display = 'none';
+  fotoInput.style.display = 'none';
+  fechaInput.style.display = 'none';
+  galeriaFotos.innerHTML = '';
+}
+
+// Iniciar
+mostrarClubes();

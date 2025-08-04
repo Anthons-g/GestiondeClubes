@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestión de Clubes</title>
+  <link rel="stylesheet" href="estilos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header>
+    <h1>Gestión de Clubes</h1>
+    <div id="saludoUsuario"></div>
+    <div id="controlesSesion">
+      <button id="btnLoginMostrar" class="btn">Iniciar Sesión</button>
+      <button id="btnLogout" class="btn btn-secondary" style="display:none;">Cerrar Sesión</button>
+      <button id="btnAdminPanel" class="btn btn-secondary" style="display:none;">Administrar Usuarios</button>
+    </div>
+  </header>
+
+  <section id="loginSection" class="modalOculto modal">
+    <div class="modalContenido">
+      <h2>Iniciar Sesión</h2>
+      <input type="text" id="inputNombre" placeholder="Nombre de usuario" autocomplete="off" />
+      <select id="selectRol">
+        <option value="usuario">Usuario</option>
+        <option value="admin">Administrador</option>
+      </select>
+      <div class="btn-group">
+        <button id="btnLogin" class="btn btn-primary">Entrar</button>
+        <button id="btnCerrarLogin" class="btn btn-secondary">Cancelar</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="listaClubes" class="gridContainer"></section>
+
+    <!-- Detalle club con subclubes -->
+    <section id="detalleClub" class="modalOculto modal">
+      <div class="modalContenido grande">
+        <button id="btnCerrarDetalle" class="btnCerrar">×</button>
+        <h2 id="tituloClub"></h2>
+        <p id="descripcionClub" class="descripcion"></p>
+
+        <h3>Subclubes</h3>
+        <div id="listaSubclubes" class="gridContainerSub"></div>
+
+        <div class="inscripcionArea">
+          <button id="btnInscribirse" class="btn btn-primary">Inscribirse al club</button>
+          <button id="btnRetirarse" class="btn btn-secondary" style="display:none;">Retirarse del club</button>
+        </div>
+
+        <h3>Actividades</h3>
+        <div id="actividadesLista"></div>
+
+        <button id="btnAgregarActividad" class="btn btn-primary" style="display:none;">Agregar Actividad</button>
+
+        <div id="formAgregarActividad" style="display:none;" class="formActividad">
+          <textarea id="inputActividad" placeholder="Descripción de la actividad"></textarea>
+          <input type="date" id="inputFechaActividad" />
+          <div class="btn-group">
+            <button id="btnGuardarActividad" class="btn btn-primary">Guardar</button>
+            <button id="btnCancelarActividad" class="btn btn-secondary">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminUsuarios" class="modalOculto modal">
+      <div class="modalContenido">
+        <h2>Administrar Usuarios</h2>
+        <table>
+          <thead>
+            <tr><th>Nombre</th><th>Rol</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tablaUsuarios"></tbody>
+        </table>
+        <button id="btnCerrarAdmin" class="btn btn-secondary">Cerrar</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal para agregar nuevo club -->
+  <section id="modalNuevoClub" class="modal modalOculto">
+    <div class="modalContenido modalAgregarClub">
+      <h2>➕ Agregar Nuevo Club</h2>
+
+      <label for="nuevoClubNombre">Nombre del Club</label>
+      <input type="text" id="nuevoClubNombre" placeholder="Ej: Astronomía" />
+
+      <label for="nuevoClubDescripcion">Descripción</label>
+      <textarea id="nuevoClubDescripcion" placeholder="Breve descripción del club..."></textarea>
+
+      <label>Subclubes</label>
+      <div id="subclubList" class="subclubList"></div>
+
+      <div class="agregarSubclubRow">
+        <input type="text" id="inputSubclub" placeholder="Nombre del subclub" />
+        <button onclick="agregarSubclub()" class="btn btn-secondary">+</button>
+      </div>
+
+      <div class="btn-group" style="justify-content: flex-end; margin-top: 1rem;">
+        <button onclick="cerrarModalNuevoClub()" class="btn btn-secondary">Cancelar</button>
+        <button onclick="guardarNuevoClub()" class="btn btn-primary">Guardar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal para agregar subclub (CORREGIDO) -->
+  <section id="modalNuevoSubclub" class="modal modalOculto">
+    <div class="modalContenido modalAgregarClub">
+      <h2>Agregar subclub</h2>
+      <input type="text" id="nuevoSubclubNombre" placeholder="Nombre del subclub" />
+      <div class="btn-group" style="justify-content: flex-end;">
+        <button onclick="cerrarModalNuevoSubclub()" class="btn btn-secondary">Cancelar</button>
+        <button onclick="guardarNuevoSubclub()" class="btn btn-primary">Agregar</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
